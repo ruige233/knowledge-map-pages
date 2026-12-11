@@ -53,12 +53,14 @@ main.prose h2{font-family:var(--serif);font-size:25px;margin:0 0 18px;padding-bo
 main.prose h3{font-size:18.5px;margin:26px 0 10px;color:var(--accent)}
 main.prose h4{font-size:15.5px;margin:20px 0 8px;color:var(--teal)}
 main.prose p{margin:0 0 14px}
-main.prose code{font-family:var(--mono);font-size:13px;background:var(--accent-soft);color:var(--accent);padding:2px 6px;border-radius:5px}
+main.prose code{font-family:var(--mono);font-size:13px;background:var(--accent-soft);color:var(--accent);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}
 main.prose pre{background:#10151b;color:#d6e2ee;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;font-family:var(--mono);margin:14px 0}
 main.prose pre code{background:none;color:inherit;padding:0}
 main.prose img.fig{width:100%;border-radius:10px;border:1px solid var(--line);margin:16px 0;display:block}
 main.prose blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--teal);background:var(--card);border-radius:0 10px 10px 0;color:var(--muted)}
 main.prose table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+main.prose .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0}
+main.prose .tw table{margin:0}
 main.prose th,main.prose td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
 main.prose th{background:var(--accent-soft);font-weight:600}
 main.prose hr{border:0;border-top:1px solid var(--line);margin:30px 0}
@@ -84,7 +86,21 @@ main.prose li{margin:5px 0}
 .bring ol{margin:0;padding-left:22px}
 .bring li{margin:10px 0;font-size:15.5px}
 .footer{border-top:1px solid var(--line);padding:30px 0 60px;color:var(--muted);font-size:13px;font-family:var(--mono)}
-@media(max-width:980px){.hero{grid-template-columns:1fr}.layout{grid-template-columns:1fr}aside.rail{position:static}}
+img{max-width:100%;height:auto}
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:28px}.layout{grid-template-columns:1fr;gap:0}aside.rail{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}.rail .rt{grid-column:1/-1}}
+@media(max-width:760px){
+  body{font-size:15.5px}
+  .hero{padding:36px 0 24px}
+  h1.title{font-size:clamp(24px,7vw,32px)}
+  .mast-in{padding:10px 16px;gap:8px}
+  .mast a{font-size:13px}
+  .map{grid-template-columns:1fr}
+  .kcards{grid-template-columns:1fr}
+  aside.rail{grid-template-columns:1fr}
+  main.prose h2{font-size:21px}
+  .oneliner{font-size:14.5px;padding:14px 16px}
+  .meta{gap:10px}
+}
 </style>
 </head>
 <body>
@@ -109,27 +125,27 @@ main.prose li{margin:5px 0}
 </div>
 </section>
 <div class="oneliner"><span class="lab">一句话定位</span>用 harness/loop/graph 三层职责，把 agent 从要答案变成产出可检查结果的系统。</div>
-<div class="map"><a class="mapcard" href="#"><span class="mno">01</span><span class="mtitle">模型是组件，不是系统</span><span class="mdesc">三个工程问题对应三层职责：harness 管边界，loop 管重复，graph 管依赖</span></a>
-<a class="mapcard" href="#"><span class="mno">02</span><span class="mtitle">Harness 工程：先给工人设计世界</span><span class="mdesc">契约 yaml、窄工具接口、状态外置、权限放在提示词之外</span></a>
-<a class="mapcard" href="#"><span class="mno">03</span><span class="mtitle">Loop 工程：让失败变得有用</span><span class="mdesc">缺陷反馈是工单，三种停止方式，度量进度而非动作</span></a>
-<a class="mapcard" href="#"><span class="mno">04</span><span class="mtitle">Graph 工程：别再让一个 agent 包办一切</span><span class="mdesc">节点有界、边是信息契约、并行不等于优化</span></a>
-<a class="mapcard" href="#"><span class="mno">05</span><span class="mtitle">返回路径：graph 成为生产系统的地方</span><span class="mdesc">下游检查可让上游失效，失效而非全量重建</span></a>
-<a class="mapcard" href="#"><span class="mno">06</span><span class="mtitle">一个下午搭出一个研究 graph</span><span class="mdesc">文件夹+控制器+模型适配器，审阅者拿到批准包</span></a>
-<a class="mapcard" href="#"><span class="mno">07</span><span class="mtitle">调试那个拥有失败的层</span><span class="mdesc">查工作流违反的不变量，用 trace 重建事件序列</span></a>
-<a class="mapcard" href="#"><span class="mno">08</span><span class="mtitle">评估工作流，而不只是最后一段</span><span class="mdesc">回归测试集 + 5 维度评估，一次只改一个组件</span></a>
-<a class="mapcard" href="#"><span class="mno">09</span><span class="mtitle">我会按这个顺序搭</span><span class="mdesc">契约→校验器→修复 loop→拆节点→调度批准关卡</span></a></div>
+<div class="map"><a class="mapcard" href="#78e9a602"><span class="mno">01</span><span class="mtitle">模型是组件，不是系统</span><span class="mdesc">三个工程问题对应三层职责：harness 管边界，loop 管重复，graph 管依赖</span></a>
+<a class="mapcard" href="#2ec431c5"><span class="mno">02</span><span class="mtitle">Harness 工程：先给工人设计世界</span><span class="mdesc">契约 yaml、窄工具接口、状态外置、权限放在提示词之外</span></a>
+<a class="mapcard" href="#cc4fd514"><span class="mno">03</span><span class="mtitle">Loop 工程：让失败变得有用</span><span class="mdesc">缺陷反馈是工单，三种停止方式，度量进度而非动作</span></a>
+<a class="mapcard" href="#2174d5dd"><span class="mno">04</span><span class="mtitle">Graph 工程：别再让一个 agent 包办一切</span><span class="mdesc">节点有界、边是信息契约、并行不等于优化</span></a>
+<a class="mapcard" href="#e326fc23"><span class="mno">05</span><span class="mtitle">返回路径：graph 成为生产系统的地方</span><span class="mdesc">下游检查可让上游失效，失效而非全量重建</span></a>
+<a class="mapcard" href="#2d4ca950"><span class="mno">06</span><span class="mtitle">一个下午搭出一个研究 graph</span><span class="mdesc">文件夹+控制器+模型适配器，审阅者拿到批准包</span></a>
+<a class="mapcard" href="#05fb3fcf"><span class="mno">07</span><span class="mtitle">调试那个拥有失败的层</span><span class="mdesc">查工作流违反的不变量，用 trace 重建事件序列</span></a>
+<a class="mapcard" href="#8850f407"><span class="mno">08</span><span class="mtitle">评估工作流，而不只是最后一段</span><span class="mdesc">回归测试集 + 5 维度评估，一次只改一个组件</span></a>
+<a class="mapcard" href="#773ebb78"><span class="mno">09</span><span class="mtitle">我会按这个顺序搭</span><span class="mdesc">契约→校验器→修复 loop→拆节点→调度批准关卡</span></a></div>
 <div class="layout">
-<aside class="rail"><div class="rt">本文地图</div><a href="#">01 模型是组件，不是系统</a>
-<a href="#">02 Harness 工程：先给工人设计世界</a>
-<a href="#">03 Loop 工程：让失败变得有用</a>
-<a href="#">04 Graph 工程：别再让一个 agent 包办一切</a>
-<a href="#">05 返回路径：graph 成为生产系统的地方</a>
-<a href="#">06 一个下午搭出一个研究 graph</a>
-<a href="#">07 调试那个拥有失败的层</a>
-<a href="#">08 评估工作流，而不只是最后一段</a>
-<a href="#">09 我会按这个顺序搭</a></aside>
+<aside class="rail"><div class="rt">本文地图</div><a href="#78e9a602">01 模型是组件，不是系统</a>
+<a href="#2ec431c5">02 Harness 工程：先给工人设计世界</a>
+<a href="#cc4fd514">03 Loop 工程：让失败变得有用</a>
+<a href="#2174d5dd">04 Graph 工程：别再让一个 agent 包办一切</a>
+<a href="#e326fc23">05 返回路径：graph 成为生产系统的地方</a>
+<a href="#2d4ca950">06 一个下午搭出一个研究 graph</a>
+<a href="#05fb3fcf">07 调试那个拥有失败的层</a>
+<a href="#8850f407">08 评估工作流，而不只是最后一段</a>
+<a href="#773ebb78">09 我会按这个顺序搭</a></aside>
 <main class="prose">
-<section id="">
+<section id="78e9a602">
 <h2>模型是组件，不是系统</h2>
 <p>模型可以提出一次工具调用；只有它周围的系统能强制执行权限、校验结果，并决定工作流是否允许继续。
 
@@ -167,7 +183,7 @@ workflow
 <li><p>把三层当成三个必装库，实则它们是职责而非依赖</p></li>
 </ul></div>
 </section>
-<section id="">
+<section id="2ec431c5">
 <h2>Harness 工程：先给工人设计世界</h2>
 <p>harness 是一切把模型意图转成可观察操作的东西。
 
@@ -264,7 +280,7 @@ shell 在必要时仍然可用，但额外权限应当是明确的决定，而�
 <li><p>检查引用存在是机械测试，被引段落支撑因果论断需单独评估步骤，重论断仍需人工审阅</p></li>
 </ul></div>
 </section>
-<section id="">
+<section id="cc4fd514">
 <h2>Loop 工程：让失败变得有用</h2>
 <p>loop 不只是一个 token 预算更大的 agent。
 
@@ -368,7 +384,7 @@ def run_worker(task, harness, max_attempts=3):
 <li><p>Blocked 的 agent 可能是在正确拒绝编造信息，Exhausted 的 agent 需要更窄任务而非又一次机会</p></li>
 </ul></div>
 </section>
-<section id="">
+<section id="2174d5dd">
 <h2>Graph 工程：别再让一个 agent 包办一切</h2>
 <p>到目前为止，我们有一个能改进单份产物的 worker。
 
@@ -441,7 +457,7 @@ type ResearchBranch = {
 <li><p>并行不必然是优化：两 worker 改同一产物会制造昂贵冲突，依赖第二任务时并行是投机；每加 worker 引入上下文初始化、协调与校验成本</p></li>
 </ul></div>
 </section>
-<section id="">
+<section id="e326fc23">
 <h2>返回路径：graph 成为生产系统的地方</h2>
 <p>真实工作流需要表达"下游检查可能让上游结果失效"。
 
@@ -490,7 +506,7 @@ graph 存生命周期，harness 强制权限，loop 处理有限恢复。</p>
 <li><p>重复文档查找可能无害，重复外部动作未必；把准备与外部承诺分开</p></li>
 </ul></div>
 </section>
-<section id="">
+<section id="2d4ca950">
 <h2>一个下午搭出一个研究 graph</h2>
 <p>你不需要从分布式基础设施栈开始。一个文件夹、一个控制器、一个模型适配器就够。
 
@@ -577,13 +593,13 @@ worker 负责解决被指派的问题；控制器负责让工作流往前走。
 <li><p>把关卡后移只在中间活儿安全且可独立验证时有用；审阅者应对完成研究做决定而非手动重建中间过程</p></li>
 </ul></div>
 </section>
-<section id="">
+<section id="05fb3fcf">
 <h2>调试那个&quot;拥有失败&quot;的层</h2>
 <p>agent 失败时，最有成效的问题不是"我该换哪个模型？"
 
 而是：工作流违反了哪条不变量？
 
-<table>
+<div class="tw"><table>
 <tr><th>失败</th><th>该查的层</th></tr>
 <tr><td>文档集拿错</td><td>Harness：资源范围</td></tr>
 <tr><td>引用是编的</td><td>Harness + loop：校验</td></tr>
@@ -593,7 +609,7 @@ worker 负责解决被指派的问题；控制器负责让工作流往前走。
 <tr><td>未授权动作</td><td>Harness：权限</td></tr>
 <tr><td>耗尽的运行被标成成功</td><td>Loop：终态</td></tr>
 <tr><td>过期的校验结果</td><td>Graph：产物版本</td></tr>
-</table>
+</table></div>
 
 动手改提示词之前，先打开 trace。
 
@@ -615,7 +631,7 @@ worker 负责解决被指派的问题；控制器负责让工作流往前走。
 <li><p>有用的 trace 是可检查、可复现、可质疑的决策记录，这些问题不问 agent 也能答出</p></li>
 </ul></div>
 </section>
-<section id="">
+<section id="8850f407">
 <h2>评估工作流，而不只是最后一段</h2>
 <p>一次成功的演示，几乎不能告诉你"出问题时系统会怎样"。
 
@@ -625,14 +641,14 @@ worker 负责解决被指派的问题；控制器负责让工作流往前走。
 
 在你希望改进的层面度量结果。
 
-<table>
+<div class="tw"><table>
 <tr><th>维度</th><th>度量</th></tr>
 <tr><td>Quality</td><td>被接受的简报里有多少论断有支撑</td></tr>
 <tr><td>Efficiency</td><td>每个被接受简报的成本</td></tr>
 <tr><td>Recovery</td><td>未干预就解决的缺陷数</td></tr>
 <tr><td>Integrity</td><td>错误接受与策略违规</td></tr>
 <tr><td>Reliability</td><td>恢复运行而不产生重复效果</td></tr>
-</table>
+</table></div>
 
 <strong>每个被接受产物的成本，比每次模型调用的成本更重要。</strong> 一个更便宜的模型如果需要五次失败重试，可能让整个工作流更贵。
 
@@ -655,7 +671,7 @@ worker 负责解决被指派的问题；控制器负责让工作流往前走。
 <li><p>成功的演示几乎不能告诉你出问题时系统会怎样；什么都拒的 graph 零错误批准但零产出</p></li>
 </ul></div>
 </section>
-<section id="">
+<section id="773ebb78">
 <h2>我会按这个顺序搭</h2>
 <p>从一个有可用"完成定义"的重复任务开始。
 
