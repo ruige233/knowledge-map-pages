@@ -67,8 +67,9 @@ main.prose th,main.prose td{border:1px solid var(--line);padding:8px 12px;text-a
 main.prose th{background:var(--accent-soft);font-weight:600}
 main.prose hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 main.prose ul{margin:0 0 14px;padding-left:22px}
-main.prose li{margin:5px 0}
-.gist{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:20px 0}
+main.prose p,main.prose li{overflow-wrap:break-word;word-break:break-word;min-width:0}
+.gist{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:20px 0;overflow-wrap:break-word;word-break:break-word;min-width:0}
+.gist p{overflow-wrap:break-word;word-break:break-word}
 .gist h4{margin:0 0 10px;font-size:14px;color:var(--accent)}
 .gist.warn{border-left:4px solid var(--warn)}
 .gist.warn h4{color:var(--warn)}
