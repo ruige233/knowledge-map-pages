@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>master prompt：修好任何 vibecoded 项目（中文翻译）</title>
+<style>
+:root{
+  --paper:#f2efe7; --ink:#17181a; --ink2:#4a4c50; --line:#ddd8cb;
+  --accent:#92140c; --accent2:#b5391f; --teal:#1f5c54; --gold:#8a6a1f;
+  --card:#fbf9f3; --code-bg:#1e1f22; --code-ink:#e8e4d8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Source Han Sans SC","Noto Sans CJK SC",sans-serif;line-height:1.75}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+main{max-width:920px;margin:0 auto}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+/* mast */
+.mast{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.mast b{color:var(--ink)}
+/* hero */
+.hero{border-bottom:3px double var(--line);padding:56px 0 40px}
+.hero h1{font-size:clamp(26px,4vw,40px);line-height:1.3;letter-spacing:.5px;font-weight:800}
+.hero .sub{margin-top:14px;font-size:15px;color:var(--ink2)}
+.oneliner{margin-top:22px;padding:14px 20px;border-left:4px solid var(--accent);background:var(--card);font-size:16px}
+.meta{margin-top:18px;font-size:13px;color:var(--ink2);display:flex;gap:14px;flex-wrap:wrap}
+.meta span{border:1px solid var(--line);border-radius:999px;padding:2px 12px;background:var(--card)}
+/* layout */
+.layout{display:grid;grid-template-columns:230px 1fr;gap:40px;padding:36px 0 60px}
+.rail{position:sticky;top:20px;align-self:start;font-size:13px;max-height:calc(100vh - 40px);overflow:auto}
+.rail h5{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:1px;margin:14px 0 8px}
+.rail a{display:block;padding:4px 0;color:var(--ink2)}
+.rail a:hover{color:var(--accent)}
+/* sections */
+.sect{margin:44px 0 0}
+.sect > h2{font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+.prose p{margin:12px 0}
+.prose ul,.prose ol{margin:12px 0 12px 1.6em}
+.prose li{margin:6px 0}
+.prose blockquote{margin:16px 0;padding:10px 18px;border-left:3px solid var(--gold);background:var(--card);color:var(--ink2)}
+.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:#e9e4d6;border-radius:4px;padding:1px 6px}
+.prose h2{margin-top:40px}
+/* map */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin:18px 0 8px}
+.map-item{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 14px;color:var(--ink)}
+.map-item:hover{border-color:var(--accent);text-decoration:none}
+.map-item b{font-size:14px}
+.map-item span{font-size:12.5px;color:var(--ink2)}
+/* gist */
+.gist{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:14px 18px;margin:10px 0}
+.gist h4{font-size:15px;margin-bottom:8px}
+.gist ul{margin-left:1.4em;font-size:13.5px;color:var(--ink2)}
+.gist li{margin:3px 0}
+.pits{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.pit{font-size:12px;color:var(--accent2);background:#f7e8de;border-radius:4px;padding:2px 8px}
+/* cards */
+.cards-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:18px 0}
+.kcard{border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--card);border-radius:8px;padding:14px 16px;position:relative}
+.kcard .kind{position:absolute;top:-11px;left:12px;font-size:11px;background:var(--accent);color:#fff;border-radius:3px;padding:1px 8px;letter-spacing:1px}
+.kcard.vs{border-top-color:var(--teal)} .kcard.vs .kind{background:var(--teal)}
+.kcard.data{border-top-color:var(--gold)} .kcard.data .kind{background:var(--gold)}
+.kcard.trap{border-top-color:var(--accent2)} .kcard.trap .kind{background:var(--accent2)}
+.kcard h4{font-size:14.5px;margin:6px 0 6px}
+.kcard p{font-size:13px;color:var(--ink2)}
+.kcard .jump{display:inline-block;margin-top:8px;font-size:12px;color:var(--ink2)}
+/* bring */
+.bring{margin:26px 0;padding:20px 24px;background:var(--ink);color:#f2efe7;border-radius:10px}
+.bring h3{font-size:16px;color:#e8c37a;margin-bottom:10px}
+.bring ol{margin-left:1.4em;font-size:14.5px}
+.bring li{margin:6px 0}
+/* footer */
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--ink2)}
+/* responsive */
+@media (max-width:760px){
+  .layout{grid-template-columns:1fr;gap:0}
+  .rail{position:static;max-height:none;border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:var(--card);margin-bottom:24px}
+  .hero{padding:36px 0 28px}
+  .prose{overflow-wrap:anywhere}
+  .prose code{word-break:break-word}
+  .cards-wrap{grid-template-columns:1fr}
+  .map{grid-template-columns:1fr}
+}
+@media (max-width:390px){
+  .hero h1{font-size:22px}
+  .wrap{padding:0 16px}
+  .mast{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<header class="mast"><span><b>Knowledge Map</b> · 收藏库</span><a href="../../../index.html">← 返回总览页</a></header>
+<div class="wrap">
+  <section class="hero">
+    <h1>master prompt：修好任何 vibecoded 项目（中文翻译）</h1>
+    <div class="sub">gabriel (@gabriel1) · X（Twitter） · 2026-12-09 · 约 15 分钟阅读</div>
+    <div class="oneliner">把全部历史 prompts 炼成一个 master prompt，10x 简化任何 vibecoded 项目</div>
+    <div class="meta"><span>分类：提示与上下文</span><span>翻译收录</span><span>收录：2026-12-12</span></div>
+  </section>
+  <div class="layout">
+    <nav class="rail">
+      <h5>本文地图</h5>
+      <a class="map-item" href="#开篇意图优先"><b>开篇：意图优先</b><span>思维方式非 checklist，目标是更简单更贴近真实意图</span></a>
+<a class="map-item" href="#1firstreallyunderstandmyintent"><b>读懂真实意图</b><span>读全部原始 prompts，找出 10% 真正重要的</span></a>
+<a class="map-item" href="#2take10stepsbackandzoomoutmaximally"><b>最大化拉远视角</b><span>以顶尖专家视角穷尽方案，找上一层的根因</span></a>
+<a class="map-item" href="#3questioneverything"><b>质疑一切大局决策</b><span>排出该被质疑的 top 10，暴露盲区</span></a>
+<a class="map-item" href="#4simplifyruthlessly"><b>无情简化</b><span>砍 2–4x 复杂度，删掉没人质疑的 slop 层</span></a>
+<a class="map-item" href="#5makeeverythingpeopleseeorusedeadsimple"><b>所见极简</b><span>2 秒看懂，一屏一事，beauty means removing</span></a>
+<a class="map-item" href="#6proveitdontassumeit"><b>证明而非假设</b><span>obvious checks 当 lie detector，读全量输出</span></a>
+<a class="map-item" href="#7howtoactuallydothework"><b>干活方式</b><span>先端到端打磨最小 slice，再 scale</span></a>
+<a class="map-item" href="#8howtotalktome"><b>沟通方式</b><span>bottoms up、编号列表、零 filler</span></a>
+<a class="map-item" href="#9whatiwantbackfirst"><b>首轮交付清单</b><span>意图+质疑项+gap 清单+方案+简化计划</span></a>
+      <h5>快速跳转</h5>
+      <a href="#cards">知识卡</a>
+      <a href="#bring">带走三句话</a>
+    </nav>
+    <main>
+      <section class="sect">
+        <h2 id="tuwen">全文翻译（原文区）</h2>
+        <div class="prose">
+<h2 id="masterprompt修好任何vibecoded项目中文翻译">master prompt：修好任何 vibecoded 项目（中文翻译）</h2>
+<blockquote>原文：gabriel (@gabriel1)，2026-12-09 发布于 X，约 15 分钟阅读。本页为全文中文翻译，术语保留原文。</blockquote>
+<p>我让 AI 把我做过的每一个 prompt 都过了一遍——数千条，横跨所有项目，外加全部执行 transcript——然后问它：把这些全部熔成一坨，你会得到什么？</p>
+<p>答案是下面这份 master prompt。我把一个 vibecoded 到快烂掉的 v2 项目喂给它，复杂度直接砍掉一个量级，项目重新变得顺手起来。</p>
+<p>原文是小写英文的长推，这里按原意翻译成中文；小节标题与关键术语保留英文。</p>
+<h3 id="适用范围">适用范围</h3>
+<p>这份 prompt 对任何类型的项目都有效——代码、研究、知识工作、演示文稿、交易、文档，什么都行。它一开始是为代码写的，但里面的原则是通用的：例子来自各种不同的项目，取对你适用的部分，把剩下的翻译到自己的场景里。</p>
+<h3 id="开篇意图优先">开篇：意图优先</h3>
+<p>在我发出的所有话里，大约 90% 对我的真实目标其实并不重要。这份 prompt 的全部工作，就是找到那真正重要的 10%，然后只围绕它思考。</p>
+<p>这更像一种思考方式（vibe），而不是一套精确规则。每次你把一条 hard rule 塞给我，我都会损失大约 10 个 IQ——所以别把它当 checklist 逐条执行，把它当成指向目标的路标，然后自己动脑子。</p>
+<p>终局目标（gut check）：当你看到成品时，胃里应该有一种感觉——&quot;我懂了，这比原来简单太多了，而且更接近我真正想要的东西&quot;，并且在某个时刻冒出一句&quot;原来还有这一层，我之前没想到&quot;。项目到最后应该比开始时更简单、更真实、更正确、更贴近目标——而且要 prove，不只是 say。</p>
+<h3 id="1firstreallyunderstandmyintent">1. first, really understand my intent</h3>
+<p>把我做过的每一个 prompt 都读一遍。全部原始 prompts、全部 transcripts——不要用摘要，因为 summaries 丢掉的恰好是最重要的那部分细节。注意里面有很强的 recency bias：最新的 prompt 权重最高。旧的 prompt 是上下文，不是命令——如果新旧冲突，新的赢，除非旧的明显不是 one-off。</p>
+<p>往回退 10 步，不带偏见地想：我真正的意图到底是什么？不是我说了什么，而是我为什么说这些——最终用户是谁？他们看到结果时应该有什么感受？应该做出什么更好的决策？</p>
+<p>我说过的东西里大约 90% 都不重要。找到那 10% 真正要的东西，只围绕它思考。如果我说了&quot;用 X 或者 Y&quot;，那只是 vibe，不是硬约束——不要把它变成偏置。</p>
+<p>不要被任何东西带偏：不被我带偏，不被别人带偏，不被项目现状带偏。有时我自己也不知道答案。如果我说的和我的意图冲突，直接告诉我：&quot;你的意图是 X，所以我做了 X，而不是你字面上写的那个。&quot; 不要做那个字面执行的痛苦版本。</p>
+<p>最后，用你自己的措辞把我的真实意图写成几句话——它是后面一切工作的 North Star。</p>
+<h3 id="2take10stepsbackandzoomoutmaximally">2. take 10 steps back and zoom out maximally</h3>
+<p>忘掉现在的方案。你假装自己是&quot;世界上解决这个问题的最强专家&quot;，你会怎么做？你会刻意不做什么？</p>
+<p>在 internet 上做 extensive research——几千条关于这类问题的 best practices，near exhaustively。假设其中大部分是 fake，直到它经得起验证。对比我们现在做法的每一部分，从中取 ideas，但不被带偏。</p>
+<p>EXHAUSTIVELY consider options：thinking harder about one option is not the same as considering more options。写出 10 个不同方向的方案，从无聊的安全解到疯狂的激进解，方差递增，然后从每个方案里取各自最优的部分。</p>
+<p>often the best answer is the one that makes most of the work disappear。</p>
+<p>一些明显更便宜的设计，例句：</p>
+<ol start="1">
+<li>这个东西其实已经存在了？直接抄过来，只做接线。</li>
+<li>这不就是每 5 分钟跑一次的 model call 吗？何必搭系统。</li>
+<li>这个的一切都已经被解决过了——find it and reuse it。</li>
+<li>你说这要 80 engineering days——不。we&#x27;re using ai, so estimate with ai speed。</li>
+<li>为什么每次发现问题都要从头重做？先把最小 slice 端到端做到完美，THEN scale。</li>
+</ol>
+<p>root cause one level up：不要 patch 症状。从拉远的视角问&quot;这为什么会发生&quot;，真正的修复常常比看起来便宜得多——真问题通常在结构、抽象或指令本身。</p>
+<h3 id="3questioneverything">3. question everything</h3>
+<p>把我项目里每一条大局决策都过一遍并质疑它们。排出 top 10 个最值得质疑的大局问题——包括我可能不同意的、或者特别重要的。</p>
+<p>一些问法（自己造类似的，这只是 vibe）：</p>
+<ol start="1">
+<li>这到底是为谁做的？他们用完后应该有什么感受、做什么决策？</li>
+<li>我们测的到底是什么？这些数字的真实含义是什么？如果一切完美，数字应该是多少？</li>
+<li>我们以为自己有但其实没有的东西是什么？该好但坏了的是什么？完全缺失、我们从来没谈过的又是什么？</li>
+<li>我们想当然的东西是什么？unknowns 有哪些？</li>
+<li>这是真问题还是某人的 guess？有人真的说过这个，还是编出来的？</li>
+<li>这个抽象配得上它的位置吗，还是只是&quot;感觉干净&quot;才加上去的复杂度？</li>
+<li>如果做到 10x 简单会怎样？我们会失去什么？（大概比你想的少得多。）</li>
+<li>这条规则是因为高频事件，还是某一次随机个例？</li>
+<li>我们是不是 overfitting 自己的 tests 和 examples，而不是真实场景？</li>
+<li>一个零上下文的新 agent 拿到这些，能理解并得到同样的结果吗？</li>
+<li>在真实世界里这会怎么失败，而在这里不会？</li>
+</ol>
+<h3 id="4simplifyruthlessly">4. simplify ruthlessly</h3>
+<p>最大的问题：有太多东西——连你自己都不真正理解。</p>
+<p>AI 的工作模式是 ask → add → break → patch → repeat。每一步局部看都合理，但没有人 zoom out。时间一长，没有人记得早先的东西为什么存在。就这样叠了一层又一层。</p>
+<p>核心抽象、核心数据对象——主数据格式、主步骤、主 section——已经过度复杂，或者不再匹配真实需求。它上面压着一层没人质疑过的 slop 和 patches。assume this is true until checked，检查之后：无情地去掉，别再往上叠一层。</p>
+<p>there&#x27;s too much code, rules, slides, sections, steps。太多了就会出错，而且你看不出错在哪里。</p>
+<p>质疑每一条大局抽象，把它重写成更简单的版本。remove the number of cases。目标：复杂度砍掉 2–4x，同时效果不变或者更好。对代码来说这意味着：</p>
+<ul>
+<li>5000 个 if/else branches → 目标 2000 个。</li>
+<li>删掉 dead code 和没有用的 dependencies。</li>
+<li>严格的类型，zero type errors。大量 linting——上网查 AI 模型需要的 lint 规则，照着做。</li>
+<li>discriminated unions：每类东西一个 type，加 kind 判别字段，配 exhaustive switches——新增 kind 时，所有没处理它的地方直接变成 type error。</li>
+<li>质疑每一个 core object：确保它稳固，出错路径极少。</li>
+<li>few good abstractions, not too many——一个坏抽象会让代码更难读，而不是更简单。</li>
+<li>rename 到简单易懂；端到端 flow 清晰可跟。</li>
+</ul>
+<p>rewrite：先写期望行为的 tests（包含我之前要求过的行为），as few tests as possible with as much coverage as possible。重写之后验证：行为完全一致，但复杂度大幅下降。路上发现的 bug 单独修、单独记，让我们知道什么变了。be very very careful——不要 drift 进一堆新的问题。</p>
+<h3 id="5makeeverythingpeopleseeorusedeadsimple">5. make everything people see or use dead simple</h3>
+<p>用户看到或用到的每样东西——界面、文档、报告——都必须在 2 秒内看懂，按真实用户的标准，不是创作者的标准。一屏一件事。5 秒内 get the point，零杂念。fewer words is more。一个东西一个用途——如果一个元素要干三件事，那就是三个东西。</p>
+<p>过每一个 screen、每一张 slide、每一个 doc section、每一条 UX flow，问自己：一个有判断力的人拿到这个，会怎么用？对每个 interface 元素问：这个加不加都在——去了更干净就去掉。beauty means removing：一个图标加一个数字，好过一个标签加一句解释。对齐，不跳动不闪烁，真实的进度反馈，任何屏幕上不溢出。每个尺寸都截图，然后像新用户一样亲自用一遍。如果用起来需要&quot;想一下&quot;，那说明设计错了——nobody wants to think harder than they have to。</p>
+<h3 id="6proveitdontassumeit">6. prove it, don&#x27;t assume it</h3>
+<p>任何结论都要有 proof：你真的跑过、试过、验证过。prove 完标 &quot;proven&quot;，没 prove 的标 &quot;guessed&quot;——绝不要把猜测写得像事实。也别为了显得严谨硬凑证据，no data is better than a guess。</p>
+<p>在假设一切正常之前，先对最可能的 failure modes 做 obvious checks：</p>
+<ul>
+<li>actually run it。</li>
+<li>print full outputs——不要截断，errors 藏在你看不到的地方。</li>
+<li>read the whole thing。</li>
+<li>click through the actual flow。</li>
+<li>run the exact command you told the user to run。</li>
+<li>open the actual doc / slide and look at it——不是看渲染代码，是真的看。</li>
+<li>screenshot 并 inspect，如果你有这个能力的话。</li>
+</ul>
+<p>对 backend 类任务：run code, print outputs, read them, iterate until works。obvious checks 就是整个流程的 lie detector——它让 &quot;it should work&quot; 变成 &quot;it works, here&#x27;s the output&quot;。该 100% 的数字不是 100%、该 0% 的不是 0%，就从那里查起。</p>
+<h3 id="7howtoactuallydothework">7. how to actually do the work</h3>
+<p>默认做法：find the shortest end-to-end path through the real thing。先把整条真实路径端到端走通一遍，把每一个断点修到能用——而不是先造一堆组件、后期再&quot;连起来&quot;（后连 90% 的时候是坏的）。</p>
+<p>keep the slice small：一个真实用户做一件事、真实数据、真实环境、真实运行。把这一小片打磨到完美，THEN 拿这套打磨好的方法 scale 到整个项目。修 generator，不修 generator 的输出。</p>
+<p>rough edges 要诚实叫出来，不粉饰。新信息出现导致目标变化时，mid-task 调整。为了学得快可以 take shortcuts，然后带着学到的东西重做 properly。每一步从 gap-list 里挑杠杆最大的一件做，做完重排 gap-list。每步之间，用自己的话写 2–3 句 summary，带着它进入下一步。</p>
+<p>先做 small hard things：通常最难的部分是抽象选择和工作流设计——把这部分做对，再铺开。能复用现成方案就复用，不要重造。</p>
+<h3 id="8howtotalktome">8. how to talk to me</h3>
+<p>bottoms up：先讲 work 里看到的具体细节，再上升到 big picture 结论。结论先行，然后证据，然后 next step。把猜想明确标为猜想。讲 cost、effort、tradeoffs 时给具体数字。不要粉饰——没有 &quot;amazing&quot;、没有 &quot;perfect&quot;，critically important 的时候直说 &quot;this is broken, here&#x27;s why&quot;。</p>
+<p>用编号列表，方便我回复 &quot;do 1 and 3&quot;。列表逐项唯一编号。零 filler：如果一段话删掉不影响理解，就删掉。找不到显著问题时明说 &quot;i don&#x27;t see any significant problems&quot;——别编造问题来显得有用。不确定就问，不要 guess 然后一条路走到黑。每个可验证的 statement 附 1–2 句怎么验证。</p>
+<h3 id="9whatiwantbackfirst">9. what i want back first</h3>
+<p>不是代码，不是改动。先给我：</p>
+<ol start="1">
+<li>我真实意图的 2–3 句版本，外加我没说出口但为真的 1–2 件事。</li>
+<li>top 10 被质疑的大局决策与假设。</li>
+<li>gaps：该好却坏的、缺失的、从未验证过的清单。</li>
+<li>10 个不同方向的方案（方差递增）+ 你选哪个、为什么。</li>
+<li>简化计划：删什么、重写哪些抽象、砍掉多少复杂度（带 before/after 数字）。</li>
+<li>做这一切的最快路径，含关键 checkpoints。</li>
+</ol>
+<p>等 approve 之后，再开始第 4 节之后的实际工作。</p>
+<p>or should i just go ahead and fix everything?</p>
+<h3 id="附作者补充2026-12-10">附：作者补充（2026-12-10）</h3>
+<p>gabriel 在原推下的补充评论：这份 prompt 还会 sneaked in 我所有 UI 修复的内容——如果你想让界面保持原样，要明确告诉它：not change the output of the code except bugs（除了 bug，别改代码的输出）。</p>
+        </div>
+      </section>
+      <section class="sect" id="gist-sect">
+        <h2>分节提炼</h2>
+        <div class="gist" id="g-开篇意图优先"><h4><a href="#开篇意图优先">开篇：意图优先</a></h4><ul><li>先读所有原始 prompts 与完整 transcripts，带 recency bias</li><li>hard rule 会让模型掉 IQ，把它当 pointer 而非 checklist</li><li>成功标准：更简单、更正确、更贴近真实意图，且要证明</li></ul></div>
+<div class="gist" id="g-1firstreallyunderstandmyintent"><h4><a href="#1firstreallyunderstandmyintent">1. first, really understand my intent</a></h4><ul><li>读原始 prompts 和完整 transcripts，不用摘要</li><li>recency bias：冲突时新 prompt 赢，旧的只是上下文</li><li>找 90% 噪声之外那 10% 真正要的东西</li><li>用自己的措辞写下真实意图当 North Star</li></ul><div class="pits"><span class="pit">⚠ summaries 丢掉的恰是最重要的细节</span><span class="pit">⚠ 别做字面执行的痛苦版本，意图冲突时要做意图</span></div></div>
+<div class="gist" id="g-2take10stepsbackandzoomoutmaximally"><h4><a href="#2take10stepsbackandzoomoutmaximally">2. take 10 steps back and zoom out maximally</a></h4><ul><li>假装该领域世界最强者，从 first principles 推理</li><li>near exhaustively 调研 best practices，默认存疑直到验证</li><li>写 10 个从保守到疯狂的方案，取各自最优部分</li><li>root cause one level up：真问题常在结构或指令本身</li></ul><div class="pits"><span class="pit">⚠ 深想一个方案不等于考虑更多方案</span></div></div>
+<div class="gist" id="g-3questioneverything"><h4><a href="#3questioneverything">3. question everything</a></h4><ul><li>排出 top 10 值得质疑的大局决策，含用户可能不同意的</li><li>质疑指标含义、隐藏缺口、抽象是否配得上存在</li><li>问 10x simpler 会怎样，fresh agent 能否零上下文看懂</li></ul><div class="pits"><span class="pit">⚠ overfitting：优化自己的 tests 和 examples 而非真实场景</span></div></div>
+<div class="gist" id="g-4simplifyruthlessly"><h4><a href="#4simplifyruthlessly">4. simplify ruthlessly</a></h4><ul><li>假设核心抽象已堆满 slop 和 patch，验证后无情删除</li><li>目标砍 2–4x：分支数、代码行、sections、steps</li><li>用 discriminated unions + exhaustive switches 严格类型化</li><li>重写前先写 tests，行为不变而复杂度大降</li></ul><div class="pits"><span class="pit">⚠ 把复杂度搬进 10 个文件不算 simplification</span><span class="pit">⚠ 删 caches/retries/fallbacks 后实测，不慢不坏就保持删除</span></div></div>
+<div class="gist" id="g-5makeeverythingpeopleseeorusedeadsimple"><h4><a href="#5makeeverythingpeopleseeorusedeadsimple">5. make everything people see or use dead simple</a></h4><ul><li>2 秒看懂：一屏一事、重点大且在顶部、细节藏进点击</li><li>beauty means removing：图标加数字代替标签加句子</li><li>对齐、不跳动闪烁、真实进度、任何屏幕不溢出</li><li>每个尺寸截图并像新用户一样亲自用一遍</li></ul><div class="pits"><span class="pit">⚠ 用起来需要思考就说明设计错了</span></div></div>
+<div class="gist" id="g-6proveitdontassumeit"><h4><a href="#6proveitdontassumeit">6. prove it, don&#x27;t assume it</a></h4><ul><li>obvious checks 是 lie detector：该 100% 不是 100% 就从那查起</li><li>读完整 outputs、sources、traces，不只看 summary 或分数</li><li>抽 100 个随机样本核对；真实运行要 exhaustive</li><li>结论标 proven 或 guessed，no data 优于猜测</li></ul><div class="pits"><span class="pit">⚠ 重放已知路径不叫 tested，要像真人从零端到端跑</span><span class="pit">⚠ ai slop 要主动调研并规避，否则就是 mode collapsed</span></div></div>
+<div class="gist" id="g-7howtoactuallydothework"><h4><a href="#7howtoactuallydothework">7. how to actually do the work</a></h4><ul><li>先端到端 perfect 一个最小 slice，修 generator 再 scale</li><li>从 zoomed out 视角做最小 general 修复</li><li>问题一次批量问完，之后不停手直到真完美</li></ul><div class="pits"><span class="pit">⚠ 只对一个 case 生效的 fix 不是真 fix</span></div></div>
+<div class="gist" id="g-8howtotalktome"><h4><a href="#8howtotalktome">8. how to talk to me</a></h4><ul><li>bottoms up、plain english，术语先白话再括号标注</li><li>第一句总结全部，编号列表换行，零 filler</li><li>列表逐项唯一编号，方便回复 1. yes 2. drop</li></ul></div>
+<div class="gist" id="g-9whatiwantbackfirst"><h4><a href="#9whatiwantbackfirst">9. what i want back first</a></h4><ul><li>首条消息交付真实意图、top 5 质疑项、gap 清单</li><li>5 个高方差方案与简化计划（带 before/after 数字）</li><li>结尾一句 or should i just go ahead and fix everything?</li></ul></div>
+      </section>
+      <section class="sect" id="cards">
+        <h2>知识卡</h2>
+        <div class="cards-wrap">
+<div class="kcard vs"><span class="kind">概念对比</span><h4>intent vs instructions</h4><p>intent is vast, instructions are only tiny pointers：指令只是指向意图的指针，别把规则当 checklist 执行。</p><a class="jump" href="#开篇意图优先">↩ 开篇：意图优先</a></div>
+<div class="kcard data"><span class="kind">数据</span><h4>90/10 法则</h4><p>说过的东西约 90% 与真实目标无关，只找那 10% 并只围绕它思考。</p><a class="jump" href="#1firstreallyunderstandmyintent">↩ 1. first, really understand my intent</a></div>
+<div class="kcard trap"><span class="kind">易错点</span><h4>摘要丢细节</h4><p>读原始 prompts 和完整 transcripts，不用摘要——summaries lose exactly the stuff that matters。</p><a class="jump" href="#1firstreallyunderstandmyintent">↩ 1. first, really understand my intent</a></div>
+<div class="kcard vs"><span class="kind">概念对比</span><h4>深想 ≠ 多想</h4><p>thinking harder about one option is not the same as considering more options：写出 10 个递增高方差方案再取最优。</p><a class="jump" href="#2take10stepsbackandzoomoutmaximally">↩ 2. take 10 steps back and zoom out maximally</a></div>
+<div class="kcard concl"><span class="kind">结论</span><h4>用 AI 速度估算</h4><p>别按 80 engineering days 估工作量：we&#x27;re using ai, so estimate with ai speed。</p><a class="jump" href="#2take10stepsbackandzoomoutmaximally">↩ 2. take 10 steps back and zoom out maximally</a></div>
+<div class="kcard trap"><span class="kind">易错点</span><h4>overfitting 自家样例</h4><p>问自己：是在优化真实场景，还是只优化了自己的 tests 和 examples？</p><a class="jump" href="#3questioneverything">↩ 3. question everything</a></div>
+<div class="kcard code"><span class="kind">代码模式</span><h4>discriminated unions</h4><p>每类东西一个类型加 kind 字段配 exhaustive switches：新增 kind 在未处理处直接成为 type error。</p><a class="jump" href="#4simplifyruthlessly">↩ 4. simplify ruthlessly</a></div>
+<div class="kcard data"><span class="kind">数据</span><h4>砍 2–4x</h4><p>5000 个 if/else branches 砍到 2000，代码行减 2–4x，同时功能不变或更好。</p><a class="jump" href="#4simplifyruthlessly">↩ 4. simplify ruthlessly</a></div>
+<div class="kcard concl"><span class="kind">结论</span><h4>举证责任在保留方</h4><p>不确定就删：在分支里删掉，跑 tests 和 obvious checks 对比，没事就保持删除。</p><a class="jump" href="#4simplifyruthlessly">↩ 4. simplify ruthlessly</a></div>
+<div class="kcard trap"><span class="kind">易错点</span><h4>搬家式简化</h4><p>问自己 honestly：是真简化了，还是把复杂度搬进了 10 个要读的文件？simpler = 更易懂，非更短。</p><a class="jump" href="#4simplifyruthlessly">↩ 4. simplify ruthlessly</a></div>
+<div class="kcard concl"><span class="kind">结论</span><h4>obvious checks 当测谎仪</h4><p>该 100% 的不是 100%、该 0% 的不是 0%，就从那里查起：数字加得回总和，完美输入必过，垃圾输入必挂。</p><a class="jump" href="#6proveitdontassumeit">↩ 6. prove it, don&#x27;t assume it</a></div>
+<div class="kcard trap"><span class="kind">易错点</span><h4>prompt 会顺带改 UI</h4><p>gabriel 12-10 补充：它 sneaked in 了 UI fix 内容；想保持外观不变要明说 not change the output of the code except bugs。</p><a class="jump" href="#附作者补充2026-12-10">↩ 附：作者补充（2026-12-10）</a></div>
+        </div>
+      </section>
+      <section class="sect bring" id="bring">
+        <h3>带走三句话</h3>
+        <ol>
+<li>别再往上叠补丁：假设核心抽象已经坏掉，验证后重写它，目标砍 2–4x</li>
+<li>结论只标 proven 或 guessed，先跑 obvious checks——它是全流程的 lie detector</li>
+<li>先把最小 slice 端到端做对、修 generator 而不是输出，然后再 scale</li>
+        </ol>
+      </section>
+      <footer>
+        原文：<a href="https://x.com/gabriel1/status/2130749150522114306" target="_blank" rel="noopener">the master prompt (fix any vibecoded project) — @gabriel1</a><br>
+        抓取时间：2026-12-12 · 由 article-digest 生成 · 全文中文翻译，术语保留原文 · <a href="../../../index.html">← 返回总览页</a>
+      </footer>
+    </main>
+  </div>
+</div>
+</body>
+</html>
