@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从人月神话到君子不器：AI浪潮下程序员如何自处 · 阅读页</title>
+<style>:root{
+  --paper:#f2eee6; --panel:#fbf9f4; --ink:#241f18; --ink2:#4a4237; --ink3:#857a68;
+  --rule:#ddd2bd; --rule2:#e8e0cf;
+  --acc:#8a5a2b; --amber:#8a6210; --clay:#8f3a2f;
+  --term:#1c1812; --term-ink:#e8e0d2; --term-dim:#8a7f6c;
+  --serif:"Songti SC","STSong","Noto Serif SC",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,monospace;
+}
+[data-theme="dark"]{
+  --paper:#17140f; --panel:#1f1b15; --ink:#ede5d5; --ink2:#c4b8a2; --ink3:#94876e;
+  --rule:#3a3326; --rule2:#2c2619;
+  --acc:#d8a86a; --amber:#d6ad5a; --clay:#e08d7d;
+  --term:#0d0b08; --term-ink:#ddd2bd; --term-dim:#7a6f5a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+  font-size:17px;line-height:1.92;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.86em;background:color-mix(in srgb,var(--acc) 9%,transparent);
+  padding:.12em .38em;border-radius:3px;color:var(--ink);word-break:break-word}
+strong{font-weight:700}
+em{font-style:normal}
+
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--acc);z-index:60;transition:width .1s linear}
+
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* topbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 0;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:12.5px;color:var(--ink3)}
+.topbar .bk{color:var(--ink3)}
+.topbar .bk:hover{color:var(--acc);text-decoration:none}
+.topbar .rt{display:flex;align-items:center;gap:16px}
+.tagx{letter-spacing:.16em;font-size:10.5px;color:var(--ink3);text-transform:uppercase}
+#theme{border:1px solid var(--rule);background:var(--panel);color:var(--ink2);
+  padding:5px 13px;border-radius:2px;font-size:11.5px;cursor:pointer;font-family:var(--mono);letter-spacing:.04em}
+#theme:hover{border-color:var(--acc);color:var(--acc)}
+#theme:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* hero */
+.hero{padding:60px 0 44px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:52px;align-items:start}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--acc);
+  display:flex;align-items:center;gap:12px;text-transform:uppercase}
+.kicker:before{content:"";width:30px;height:1px;background:var(--acc);flex:none}
+h1.h1{font-family:var(--sans);font-weight:700;font-size:clamp(34px,4.4vw,52px);line-height:1.16;
+  letter-spacing:-.025em;margin:18px 0 0;text-wrap:balance}
+h1.h1 em{color:var(--acc);position:relative}
+.nowrap{white-space:nowrap}
+.sub{margin:16px 0 0;font-family:var(--sans);font-size:15px;color:var(--ink2);line-height:1.8;max-width:640px}
+.lede{margin:18px 0 0;font-size:16px;color:var(--ink2);line-height:1.95;max-width:660px}
+.meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--mono);
+  font-size:11.5px;color:var(--ink3);padding-top:18px;border-top:1px solid var(--rule2)}
+.meta b{color:var(--ink2);font-weight:600}
+
+/* stage tower */
+.tower{border:1px solid var(--rule);background:var(--panel);border-radius:2px;overflow:hidden}
+.tw-cap{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;
+  background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10px;letter-spacing:.16em}
+[data-theme="dark"] .tw-cap{background:#0c1113;color:#8fa5a1;border-bottom:1px solid var(--rule)}
+.tw-row{display:flex;gap:11px;padding:10px 12px;border-bottom:1px solid var(--rule2);align-items:flex-start}
+.tw-row:last-child{border-bottom:0}
+.tw-no{font-family:var(--mono);font-size:11px;color:var(--acc);flex:none;padding-top:1px;font-weight:600}
+.tw-name{font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--ink);font-weight:600}
+.tw-name span{display:block;font-weight:400;font-size:11px;color:var(--ink3);margin-top:2px;line-height:1.5}
+
+/* one-liner */
+.oneliner{padding:0 24px;max-width:1280px;margin:0 auto 40px}
+.oneliner .box{display:flex;gap:20px;align-items:baseline;border-left:3px solid var(--acc);
+  background:var(--panel);padding:18px 22px}
+.oneliner .lb{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--acc);
+  flex:none;text-transform:uppercase}
+.oneliner p{margin:0;font-size:16.5px;line-height:1.8;color:var(--ink)}
+
+/* map */
+.mapbox{margin:0 auto 52px}
+.mapbox h2{font-family:var(--sans);font-size:13px;letter-spacing:.16em;color:var(--ink3);
+  text-transform:uppercase;margin:0 0 16px;font-weight:600}
+.mapgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mcard{display:block;border:1px solid var(--rule);background:var(--panel);padding:14px 16px;
+  color:var(--ink);transition:border-color .15s,transform .15s}
+.mcard:hover{border-color:var(--acc);text-decoration:none;transform:translateY(-1px)}
+.mcard .no{font-family:var(--mono);font-size:10.5px;color:var(--acc);letter-spacing:.1em;font-weight:600}
+.mcard .tt{font-family:var(--sans);font-weight:700;font-size:15px;margin:5px 0 5px;letter-spacing:-.01em}
+.mcard .ds{font-size:12.5px;color:var(--ink3);line-height:1.65}
+
+/* layout + rail */
+.layout{display:grid;grid-template-columns:196px minmax(0,920px);gap:56px;align-items:start;
+  max-width:1280px;margin:0 auto;padding:0 24px 40px}
+.rail{position:sticky;top:24px;font-family:var(--sans);font-size:12.5px;padding-top:4px;
+  border-left:1px solid var(--rule2);padding-left:16px;max-height:calc(100vh - 60px);overflow-y:auto}
+.rail .rh{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink3);
+  text-transform:uppercase;margin-bottom:10px}
+.rail a{display:flex;gap:8px;padding:4px 0;color:var(--ink3);line-height:1.5}
+.rail a:hover{color:var(--ink);text-decoration:none}
+.rail a .n{font-family:var(--mono);font-size:10.5px;color:var(--ink3);flex:none;padding-top:2px}
+.rail a.on{color:var(--acc);font-weight:600}
+.rail a.on .n{color:var(--acc)}
+
+/* sections */
+.sec{padding:0 0 8px;margin:0 0 52px;border-bottom:1px solid var(--rule2)}
+.sec:last-of-type{border-bottom:0}
+.sec-head{display:flex;gap:18px;align-items:flex-start;margin:0 0 26px;padding-top:6px}
+.seq{font-family:var(--mono);font-size:34px;line-height:1;color:var(--acc);font-weight:600;
+  letter-spacing:-.04em;flex:none;padding-top:4px;font-variant-numeric:tabular-nums}
+.head-t h2{font-family:var(--sans);font-weight:700;font-size:clamp(24px,2.6vw,31px);
+  margin:0;letter-spacing:-.02em;line-height:1.25}
+.head-t .role{margin:7px 0 0;font-family:var(--sans);font-size:13px;color:var(--ink3);line-height:1.6}
+
+.sec p{margin:0 0 17px;text-align:justify;text-justify:inter-ideograph}
+.sec p.mini{margin:20px 0 10px;font-family:var(--sans);font-size:14.5px;font-weight:600;
+  color:var(--ink2);text-align:left}
+.sub-h{font-family:var(--sans);font-size:17px;font-weight:700;margin:32px 0 12px;
+  letter-spacing:-.01em;padding-left:12px;border-left:3px solid var(--acc)}
+h4.sub-h{font-size:15px;border-left-width:2px;color:var(--ink2)}
+
+.blist{margin:0 0 18px;padding-left:22px}
+.blist li{margin:0 0 8px;line-height:1.85;text-align:justify}
+.blist li::marker{color:var(--acc)}
+
+/* gist */
+.gist{border:1px solid var(--rule);border-left:3px solid var(--acc);
+  background:color-mix(in srgb,var(--acc) 4%,var(--panel));padding:16px 20px 8px;margin:0 0 26px}
+.gist .gt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--acc);
+  text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.gist ul{margin:0;padding-left:18px}
+.gist li{font-family:var(--sans);font-size:13.5px;line-height:1.72;color:var(--ink2);margin:0 0 6px}
+.gist li::marker{color:var(--acc)}
+.pit{margin:12px 0 10px;padding:10px 14px;background:color-mix(in srgb,var(--clay) 7%,transparent);
+  border-left:2px solid var(--clay)}
+.pit-t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--clay);
+  text-transform:uppercase;margin-bottom:4px;font-weight:600}
+.pit ul{margin:0;padding-left:16px}
+.pit li{color:var(--ink2);font-size:13px;margin:0}
+
+/* author note */
+.note{margin:-4px 0 20px;padding:9px 14px;background:color-mix(in srgb,var(--amber) 8%,transparent);
+  border-left:2px solid var(--amber);font-family:var(--sans);font-size:13.5px;line-height:1.75;
+  color:var(--ink2);text-align:left}
+.note code{font-size:.9em}
+
+/* source path line */
+.srcline{font-family:var(--mono);font-size:11.5px;color:var(--ink3);margin:14px 0 8px;
+  padding:6px 10px;background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:2px;
+  overflow-x:auto;white-space:nowrap}
+.srcline code{background:none;padding:0;color:var(--ink2);font-size:1em}
+
+/* code */
+.code{margin:0 0 22px;border-radius:3px;overflow:hidden;background:var(--term);
+  border:1px solid color-mix(in srgb,var(--term) 70%,var(--rule))}
+.cbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:rgba(255,255,255,.04);
+  border-bottom:1px solid rgba(255,255,255,.07)}
+.cbar .dots{display:flex;gap:5px;margin-right:8px}
+.cbar .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.16);display:block}
+.clang{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--term-dim);text-transform:uppercase}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;
+  line-height:1.78;color:var(--term-ink);tab-size:2}
+.code pre code{background:none;padding:0;color:inherit;font-size:inherit;word-break:normal}
+.code .cm{color:#7d918e;font-style:italic}
+.code .banner{color:#8fb8ae}
+.code .str{color:#d9b46a}
+.code .kw{color:#7fc4b8}
+
+/* figures */
+figure{margin:24px 0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);
+  border-radius:3px;background:#fff}
+figcaption.fc{margin-top:9px;font-family:var(--mono);font-size:11px;color:var(--ink3);line-height:1.65;
+  display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.fno{color:var(--acc);letter-spacing:.06em;font-weight:600;flex:none}
+.ftx{color:var(--ink2)}
+figcaption .src{display:block;flex-basis:100%;color:var(--ink3);font-size:10.5px;opacity:.9}
+
+/* stages strip */
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:24px 0 30px}
+.stage{border:1px solid var(--rule);background:var(--panel);padding:11px 14px}
+.sl{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--acc);margin-bottom:3px}
+.sd{font-size:12.5px;color:var(--ink2);line-height:1.62}
+
+/* defs */
+.defs{border-top:1px solid var(--rule);margin:18px 0 26px}
+.def{display:grid;grid-template-columns:158px minmax(0,1fr);gap:16px;padding:10px 0;
+  border-bottom:1px solid var(--rule2)}
+.def dt{font-family:var(--mono);font-size:12px;color:var(--acc);line-height:1.7}
+.def dd{margin:0;font-size:14px;color:var(--ink2);line-height:1.78}
+
+/* cards */
+.kwall{margin:0 0 46px;padding-top:8px}
+.kwall h2,.bw h2{font-family:var(--sans);font-size:13px;letter-spacing:.16em;color:var(--ink3);
+  text-transform:uppercase;margin:0 0 6px;font-weight:600}
+.kd{font-family:var(--mono);font-size:11.5px;color:var(--ink3);margin-bottom:16px}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kc{border:1px solid var(--rule);border-top:3px solid var(--acc);background:var(--panel);
+  padding:13px 15px 14px}
+.kc.cmp{border-top-color:var(--amber)}
+.kc.data{border-top-color:#4a6b8a}
+.kc.concl{border-top-color:var(--acc)}
+.kc.trap{border-top-color:var(--clay)}
+.kc.code{border-top-color:#5c6b64}
+.kc .kk{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink3);
+  text-transform:uppercase;margin-bottom:5px}
+.kc .kt{font-family:var(--sans);font-size:13.5px;font-weight:700;margin-bottom:5px;line-height:1.45}
+.kc .kb{font-size:12.5px;color:var(--ink2);line-height:1.7}
+
+/* take away */
+.bw{margin:0 0 40px;padding:26px 28px;background:var(--ink);color:var(--paper);border-radius:3px}
+[data-theme="dark"] .bw{background:#0c1113;color:#dbe4e1;border:1px solid var(--rule)}
+.bw h2{color:color-mix(in srgb,var(--paper) 55%,transparent);margin-bottom:14px}
+[data-theme="dark"] .bw h2{color:#7c918d}
+.bw ol{margin:0;padding:0;list-style:none;counter-reset:bw}
+.bw li{counter-increment:bw;position:relative;padding-left:38px;margin:0 0 12px;
+  font-size:15.5px;line-height:1.75;color:color-mix(in srgb,var(--paper) 94%,transparent)}
+.bw li:last-child{margin-bottom:0}
+.bw li:before{content:counter(bw,decimal-leading-zero);position:absolute;left:0;top:2px;
+  font-family:var(--mono);font-size:11px;color:color-mix(in srgb,var(--paper) 45%,transparent);
+  border:1px solid color-mix(in srgb,var(--paper) 25%,transparent);padding:1px 5px;border-radius:2px}
+[data-theme="dark"] .bw li:before{color:#7c918d;border-color:#33403d}
+[data-theme="dark"] .bw li{color:#dbe4e1}
+
+/* foot */
+.src-foot{margin:0 0 60px;padding-top:18px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;color:var(--ink3);line-height:1.9;word-break:break-word}
+.src-foot a{color:var(--ink3);text-decoration:underline}
+
+.toTop{position:fixed;right:24px;bottom:24px;width:38px;height:38px;border-radius:2px;
+  border:1px solid var(--rule);background:var(--panel);color:var(--ink2);font-size:15px;
+  cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s,color .15s;font-family:var(--mono)}
+.toTop.show{opacity:1;pointer-events:auto}
+.toTop:hover{color:var(--acc);border-color:var(--acc)}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .rail{display:none}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .tower{max-width:420px}
+}
+@media(max-width:760px){
+  body{font-size:16px;overflow-x:hidden}
+  .wrap{padding:0 18px}
+  .layout{padding-left:18px;padding-right:18px}
+  .kicker{font-size:9px;letter-spacing:.1em}
+  .kicker:before{width:18px}
+  .topbar .tagx{display:none}
+  .topbar{font-size:11.5px}
+  .tower{max-width:100%;width:100%}
+  .sub,.lede,.meta{max-width:100%}
+  h1.h1{font-size:clamp(28px,8.2vw,38px)}
+  .seq{font-size:22px}
+  .sec-head{gap:12px}
+  .mapgrid,.stages,.kgrid{grid-template-columns:minmax(0,1fr)}
+  .def{grid-template-columns:minmax(0,1fr);gap:4px}
+  .oneliner{padding:0 16px}
+  .oneliner .box{flex-direction:column;gap:6px}
+  .hero{padding:36px 0 30px}
+  .seq{font-size:26px}
+  .bw{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* --- page-local additions --- */
+h1.h1 .l2{display:block;font-style:normal;font-size:clamp(18px,2.1vw,26px);
+  line-height:1.5;letter-spacing:0;margin-top:16px;color:var(--acc);font-weight:700}
+.intro{margin:0 0 46px}
+.intro p{margin:0 0 18px;text-align:justify;text-justify:inter-ideograph}
+.intro p:first-child:first-letter{float:left;font-family:var(--sans);font-size:3.2em;
+  line-height:.86;padding:5px 10px 0 0;color:var(--acc);font-weight:700}
+@media(max-width:760px){
+  .intro{margin-bottom:30px}
+  .intro p:first-child:first-letter{font-size:2.5em}
+  h1.h1 .l2{margin-top:10px}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<div class="wrap"><div class="topbar">
+  <a class="bk" href="../../../index.html">← 返回总览页</a>
+  <div class="rt"><span class="tagx">微信公众平台 · 从人月神话到君子不器</span>
+  <button id="theme" aria-label="切换明暗主题">切换明暗</button></div>
+</div></div>
+
+<div class="wrap"><header class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">PROGRAMMER IN THE AI WAVE · 做个人</div>
+      <h1 class="h1">从人月神话到君子不器<em class="l2">AI浪潮下程序员如何自处</em></h1>
+      <p class="sub">当 AI 变成比人类更好用的「器」，程序员过去赖以安身立命的手艺和智力自负同时动摇。</p>
+      <p class="lede">答案不是把自己打磨成更锋利的「器」，也不是硬跃迁成「君子」，而是脱掉「程序员」这个标签：守住健康、学习与输出——不要成为器，也可以不成为「君子」，但要做个人。</p>
+      <div class="meta">
+        <span>来源 <b>微信公众平台 · 腾讯云开发者</b></span>
+        <span>发布 <b>2026-12-25</b></span>
+        <span>原文 <b>约 8,300 字 · 21 分钟阅读</b></span>
+        <span>分类 <b>AI应用</b></span>
+      </div>
+    </div>
+    <div class="tower"><div class="tw-cap"><span>WHAT SURVIVES THE WAVE</span><span>3 LAWS</span></div><div class="tw-grp">变化再快，不变的只有三条</div><div class="tw-row"><div class="tw-no">04</div><div class="tw-name">物理底盘<span>身心精力是承载一切的唯一载体，底盘先垮一切归零</span></div></div><div class="tw-row"><div class="tw-no">04</div><div class="tw-name">持续输入<span>变的是要学的内容，不变的是保持开放的输入状态</span></div></div><div class="tw-row"><div class="tw-no">04</div><div class="tw-name">持续输出<span>有输入必须有输出；讲好故事，更要好故事</span></div></div>
+    </div>
+  </div>
+</header></div>
+
+<div class="oneliner"><div class="box">
+  <div class="lb">一句话定位</div>
+  <p>AI 让“器”贬值，程序员该脱掉职业标签，靠健康、学习与输出做一个“人”而非“器”。</p>
+</div></div>
+
+<div class="mapbox wrap"><h2>本文地图 · 从焦虑到自处</h2><div class="mapgrid">
+<a class="mcard" href=""><div class="no"></div><div class="tt">君子的真实前提</div><div class="ds">“君子”是掌握资源、不必靠手艺讨生活的人；普通人才需把自己打磨成“器”换饭碗。</div></a>
+<a class="mcard" href=""><div class="no"></div><div class="tt">焦虑的真正根源</div><div class="ds">不是技术迭代快，而是 AI 成了更好用的“器”：被利用的价值没了，智力自负瓦解。</div></a>
+<a class="mcard" href=""><div class="no"></div><div class="tt">两条大路都走不通</div><div class="ds">跃迁成“君子”是稀缺生态位；等社会进化到下一形态则过渡漫长、完全不可控。</div></a>
+<a class="mcard" href=""><div class="no"></div><div class="tt">抓住三条不变</div><div class="ds">先脱去“程序员”标签：肉身底盘、持续吸收新认知、表达与价值创造，三者不变。</div></a>
+<a class="mcard" href=""><div class="no"></div><div class="tt">健康、学习、输出</div><div class="ds">三件事落地：健康是底盘，学习是持续输入，讲故事是持续且高质量的输出。</div></a>
+</div></div>
+
+<div class="layout">
+<nav class="rail"><div class="rh">目录</div>
+<a href="#s01"><span class="n">01</span>君子：但大多数人不是</a>
+<a href="#s02"><span class="n">02</span>我们到底在焦虑什么</a>
+<a href="#s03"><span class="n">03</span>两条大路都走不通</a>
+<a href="#s04"><span class="n">04</span>抓住不变的</a>
+<a href="#s05"><span class="n">05</span>保持健康、保持学习、讲故事</a>
+<a href="#cards"><span class="n">※</span>知识卡</a>
+<a href="#bw"><span class="n">※</span>带走三句话</a>
+</nav>
+<main class="main">
+
+<div class="intro"><p>当 AI 变成比人类更好用的「器」，程序员过去赖以安身立命的手艺和智力自负同时动摇。程序员该如何自处？答案或许恰恰是脱掉「程序员」的标签，守住健康、学习与输出——不要成为器，也可以不成为「君子」，但要做个人。</p></div><section class="sec" id="s01"><div class="sec-head"><div class="seq">1</div><div class="head-t"><h2>01 君子：但大多数人不是</h2><p class="role">「君子」是有位置的人；普通人打磨成「器」是划算的契约</p></div></div><div class="gist"><div class="gt">本节要点 · TAKEAWAYS</div><ul><li>“君子”原指有恒产、食禄、掌握资源与权力的阶层；“不器”的前提是不必靠一门手艺讨生活。</li><li>把自己打磨成“器”曾是普通人最确定、最体面的生存策略：手艺纯熟，“君子们”就离不开你。</li><li>程序员做“器”还藏着隐秘的智力优越感：别人看不懂的抽象世界，是整套自信的价值观基石。</li></ul><div class="pit"><div class="pit-t">容易踩的坑</div><ul><li>把“器”当委屈是误判：它是与社会的契约，契约成立的前提是手艺足够稀缺——AI 恰好击穿它。</li></ul></div></div><p>说到「器」，很多人第一反应都会想起《论语·为政》里那句老话：<strong>君子</strong>。平时大家引用这句话，大多是拿它当激励、甚至当心灵鸡汤喝——劝人不要把自己局限在单一技能里，要有格局、别活成一颗螺丝钉。</p><p>但如果咬文嚼字一下，这句话里藏着一个很多人下意识忽略的前提：<strong>人家说的是「君子」不器</strong>。可现实世界里，有的人是君子，但大多数人不是。</p><p>在孔子那个年代，「君子」首先不是什么道德完人，而是一个实打实的社会阶层和生态位——是有产者、食禄者、掌握资源和权力的人。孟子讲得更直白：「劳心者治人，劳力者治于人」。正因为君子们有恒产、有位置，不需要靠一门具体手艺讨生活，人家是「用器」的人，才谈得上「不器」。放到现代社会，道理一点没变：掌握资本、平台、生产资料、分配权，或已拥有足够自由度的人，就是这个时代的「君子」。</p><p>康德在《道德形而上学奠基》里提出过一条崇高的原则：<strong>人是目的，而不仅仅是手段</strong>。这话听起来无比正确，但哲学家站在云端讲的是「应该怎样」；回到柴米油盐的现实分工里，大多数人得先面对「实际怎样」——既然生来不是君子，为什么还要花十几二十年学习练技术，主动把自己打磨成一件「器」？</p><p>一方面是现实层面的划算：把「器」打磨得足够锋利、稀缺、靠谱，几乎是过去最确定、最体面、也相对最公平的生存策略——只要手艺纯熟，「君子们」就离不开你，就要按市价买单。普通程序员和社会之间，维持的就是这样一份心照不宣的契约。</p><p>另一方面是一句扎心的大实话：很多程序员心甘情愿把自己打磨成「器」，心里还藏着隐秘的小心思。写代码天然带着极高的认知门槛，外行看代码跟看天书没区别；久而久之，不少人心里生出隐约的优越感——觉得自己比大多数人聪明一点，是能理解常人理解不了的抽象世界的「少数人」。有这层心理底座撑着，当「器」一点都不让人觉得委屈：好歹也是「君子们」看不懂、搞不定、只能乖乖花高薪请教的高级「器」。</p></section><section class="sec" id="s02"><div class="sec-head"><div class="seq">2</div><div class="head-t"><h2>02 我们到底在焦虑什么</h2><p class="role">不是技术迭代快，而是 AI 变成了更好用的「器」</p></div></div><div class="gist"><div class="gt">本节要点 · TAKEAWAYS</div><ul><li>焦虑不是学不动新框架，而是 AI 成了比人类更好用的“器”：便宜、不睡、不闹脾气、上限还在涨。</li><li>赫拉利的“无用阶级”：比被剥削更可怕的是无关紧要——哪怕磨成纯熟的“器”，也不再让“君子们”觉得有用。</li><li>最致命的是内在崩塌：外行靠大白话指挥 AI 也能跑起系统，高门槛与“少数人”光环瞬间轻飘飘。</li></ul><div class="pit"><div class="pit-t">容易踩的坑</div><ul><li>把焦虑归因于“技术迭代太快”没说到点子上；比较型压力靠拼命赚钱永远填不满，需向内修炼。</li></ul></div></div><p>顺着这层逻辑往下看，开头那种「练了这么多年突然没用了」的焦虑，病根就露出来了。不少人以为大家焦虑是因为 AI 时代技术迭代太快、学不动了——这没说到点子上。干技术这行的，哪一年不是在追新东西？真正让人脊背发凉的，不是多了一个更难学的新框架，而是 <strong>AI 正在变成一个比人类更好用的「器」</strong>。</p><p>以前「君子们」想干成一件事，必须雇佣一大批程序员，忍受高昂的人力、沟通、管理成本，还得应付人的情绪波动和理解偏差带来的返工。而现在，AI 这把「器」便宜得多、不需要睡觉、不会闹脾气、响应极快，能力上限还在肉眼可见地往上走。</p><p>赫拉利在《未来简史》里提出过一个让人很不舒服的概念——<strong>「无用阶级」（Useless Class）</strong>。他有一句很残酷的判断：过去底层劳动者处境再差，至少还是被剥削的对象，因为统治阶层需要你的劳动力；但在人工智能时代，比「被剥削」更可怕的处境，是「变得无关紧要」——连被利用的价值都没有了。</p><p>翻译成前面那套话语，就一句话：<strong>哪怕你把自己修剪打磨成一把很纯熟的「器」，也不会让君子们觉得你有用了。</strong></p><p>而比饭碗和议价权松动更致命的一击，在于内在的崩塌：AI 直接把程序员过去赖以「自信」的那块价值观基石给抽掉了。你曾引以为傲的高门槛、普通人听不懂的抽象概念、苦熬多年攒出的智力优越感和「少数人」光环，在 AI 面前突然变得轻飘飘——一个完全不懂底层原理的外行，靠大白话指挥几句 AI，就能把像模像样的代码跑起来。以前聊的「35 岁危机」，放到今天都只是小插曲。</p><p>当然，肯定有朋友觉得光在谈形而上的东西：「现实压力就摆在眼前——上有老下有小，亲戚朋友互相看着，哪能说不焦虑就不焦虑？」这层压力真实存在且磨人。但冷静琢磨一下：在我们国家，好像已经很久没人真的饿死了；也没多少人因为换份普通工作就流落街头。说穿了，今天压得人喘不过气的很多外界压力，早就不是「活得下去」的物理生存危机，而是人活着免不了的<strong>比较</strong>——比孩子学校、比房子收入、比生活水准下降的恐惧。这类压力靠拼命往外抓钱永远填不满，新圈层里永远有新的比较。这一类焦虑归根结底要从修炼内心去解决；被这类比较压得透不过气的话，不妨翻翻《沉思录》《被讨厌的勇气》《活出生命的意义》，或者《庄子》。</p></section><section class="sec" id="s03"><div class="sec-head"><div class="seq">3</div><div class="head-t"><h2>03 两条大路都走不通</h2><p class="role">变成「君子」是换了面孔的鸡汤；等社会进化完全不可控</p></div></div><div class="gist"><div class="gt">本节要点 · TAKEAWAYS</div><ul><li>第一条路（自己变“君子”）是稀缺生态位：AI 平了生产门槛，却没平资本、流量、分发权与市场信任。</li><li>第二条路（等社会进化）：凯恩斯预言百年后每周工作 15 小时已落空，生产关系重构动辄几十年。</li><li>《世说新语》是“不用当器”的演练样本：无精神锚点照样掉进攀比与虚无，石崇斗富即反面教材。</li></ul><div class="pit"><div class="pit-t">容易踩的坑</div><ul><li>把“程序员都去变成君子”当标准答案，不过是换了一副面孔的鸡汤。</li></ul></div></div><p>既然「把自己当成器」这条老路越来越窄，下一个问题自然摆在桌面：怎么才能不焦虑？程序员往下一步到底该怎么发展？顺着逻辑往下推，无非两条大路。</p><h3 class="sub-h">3.1 第一条路：自己变成「君子」行不行？</h3><p>不再等着被别人雇佣、不再靠向「君子们」证明自己有用而活着，而是改变自己在结构里的位置——自己掌握生产资料，反过来把 AI 当成自己的「器」去驱使：做独立产品、创业、积累资产，或建立属于自己的渠道和影响力。这两年网上到处讲「一人公司」「超级个体」，听起来很振奋。</p><p>但冷静想想，这条路真有宣传的那么顺滑吗？「君子」本质上就是个稀缺的生态位。AI 确实把写代码、做设计、做内容的门槛打下来了，<strong>但它并没有把资本、流量、分发权、市场信任和抗风险能力一并平权</strong>。恰恰相反，当所有人都能轻松借 AI 做出东西的时候，竞争反而向更上游的资源、渠道和注意力集中。能真正跨过那道门槛的人注定只是少数。把「程序员都去变成君子」当标准答案，不过是换了一副面孔的鸡汤。</p><h3 class="sub-h">3.2 第二条路：等人类社会进化到下一个形态？</h3><p>更宏观地想：如果 AI 真的接管了绝大多数「器」的工作，普通人既没法靠当「器」谋生，又不可能人人跃迁成旧结构里的「君子」，那这套建立在「少数君子驱使多数器」上的旧生产关系和分配制度也就撑不住了——社会大概率不得不进化到下一个形态：像马克思畅想的那样，人不再被终身锁死在单一分工里，走向「自由而全面发展」；说白了，就是真正意义上的「人人皆可不器」。</p><p>其实「不再需要当器之后该做什么」，历史上不是没有参考样本：《世说新语》里的大多是魏晋世家大族，有庄园经济兜底，天生不需要靠手艺讨生活，相当于提前演练了一场「不用当器」的社会生活。表面看他们忙着琴棋书画、诗酒茶，往深里看，真正被欣赏和在意的是实用功能之外的另一套坐标系：清谈里的见识与表达、日常里的审美与品味、面对风浪时的定力与雅量，还有像王徽之「乘兴而行，兴尽而返」那种不为交差、只为体验本身的真性情。当然也有石崇、王恺斗富和名士嗑药空虚的反面教材——哪怕真到了不用当「器」的那天，人若找不到自己的精神锚点，照样容易掉进更无聊的攀比和虚无。</p><p>这样的未来图景固然有意思，却同样解决不了眼下的日子。凯恩斯 1930 年在《我们后代的经济前景》里乐观预言：百年后人类将彻底解决生存问题，每周只需工作 15 个小时，最大难题反而是「怎么打发闲暇时间」。算算日子，离他说的「一百年」也就差最后几年了——技术进步确实远超想象，可大家每周工作 15 小时了吗？非但没有，反而越来越卷。历史反复证明：<strong>生产力的狂飙往往只需要几年，生产关系和社会形态的重构却动辄伴随几十年的过渡、摩擦和高度不确定性</strong>，完全不在个人掌控之内。靠干等一个宏大的未来，既缓解不了今天的焦虑，也过不好明天的生活。</p><p>你看，现实就是这么拧巴：往自己看，跃迁成「君子」极难，没法打包票；往时代看，等社会进化到下一形态又太远，完全不可控。两头都是巨大的变量——那在漫长且摇晃的过渡期里，普通人到底该拿什么安顿自己？</p></section><section class="sec" id="s04"><div class="sec-head"><div class="seq">4</div><div class="head-t"><h2>04 抓住不变的</h2><p class="role">贝索斯的反向问题：脱掉「程序员」标签，从「人」的角度看</p></div></div><div class="gist"><div class="gt">本节要点 · TAKEAWAYS</div><ul><li>贝索斯式提问：与其问“未来十年什么会变”，不如问“什么不会变”，长期策略建立在不变的东西上。</li><li>三条不变：肉身与精力底盘；世界持续变化、需不断吸收新认知的规律；表达、交流与价值创造的本质。</li><li>看清不变的关键一步是先脱掉“程序员”标签，从“人”的角度考虑问题。</li></ul><div class="pit"><div class="pit-t">容易踩的坑</div><ul><li>还把自己框在“程序员”三个字里，看到的全是变量：语言、框架、岗位形态连写代码本身都在变。</li></ul></div></div><p>亚马逊创始人贝索斯被问过无数次同一个问题：「未来十年，什么会发生变化？」他说这个问题很常见，但几乎没人问过他另一个问题——<strong>「未来十年，什么不会发生变化？」</strong> 在他看来，后一个问题重要得多，因为你可以把长期策略稳稳建立在那些不会变的东西上。放到零售业务里，客户永远想要更低的价格、更快的配送、更丰富的选择，十年后也不变，所以往这上面投精力永远不会错。</p><p>放到今天的程序员身上完全相通：当变化快到你追不动、变量大到你控不住的时候，别光顾着追天天刷屏的新变化，先回头抓住不变的东西。而看清哪些不变，最关键的一步是<strong>先脱掉「程序员」这个标签，重新从「人」的角度去考虑问题</strong>。</p><p>只要还把自己死死框在「程序员」三个字里，眼前看到的就全是变量——语言在变、框架在变、岗位形态在变，连「写代码」这件事本身都在变。可一旦把这层职业外壳脱下来，退回到一个活生生的「人」，真正不变的东西一下就清清楚楚了：</p><ul class="blist"><li><strong>人作为生命体的物理底盘不变</strong>：模型可以按季度甚至按月迭代，但人的肉身和生理规律几万年没变过。不管接下来是拼一把往「君子」方向走，还是安稳熬过过渡期，你的身心精力状态都是承载一切的唯一载体——底盘先垮了，后面所有设想都没有意义。</li><li><strong>世界持续变化、人需要不断吸收新认知的规律不变</strong>：具体的语言、框架、岗位形态迟早过时，但「搞清楚世界怎么运转、理解新工具底层逻辑、不断更新脑子里的模型」这件事从来没变过。变的是要学的内容，不变的是人必须保持开放的输入状态。</li><li><strong>人与人之间需要表达、交流和价值创造的本质不变</strong>：很多人一提提升自己只有往里装东西，忘了人活在社会里从来不是只进不出的黑洞——有输入就必须有输出。不管 AI 算力多强，最终使用工具、消费产品、产生共鸣的，归根结底还是活生生的人。</li></ul><p>把这三条拼在一起，其实一点也不玄乎——就是一个完整的人最底层的运行闭环：<strong>一个稳固的基础，加上持续的输入，再加上持续的输出</strong>。</p></section><section class="sec" id="s05"><div class="sec-head"><div class="seq">5</div><div class="head-t"><h2>05 保持健康、保持学习、讲故事</h2><p class="role">一个人的运行闭环：稳固基础 + 持续输入 + 持续输出</p></div></div><div class="gist"><div class="gt">本节要点 · TAKEAWAYS</div><ul><li>健康是底盘：身体是这辈子唯一一辆车，别拿健康去硬拼不需要睡觉的算力，周期越长越要留在牌桌上。</li><li>学习的目的变了：不再背八股、卷单一工具属性，而是持续输入、拆解 AI 的边界，扩展认知边界。</li><li>“讲故事”是输出的隐喻：既要讲好“故事”（让人看得懂、用得顺），也要讲“好故事”（内核立得住）。</li></ul><div class="pit"><div class="pit-t">容易踩的坑</div><ul><li>只管输入、只等派活、带着“少数人”清高不屑输出，是被锁死在“器”上的主因。</li></ul></div></div><p>想清楚哪些不变，具体做法反而非常具体，一共就三件事：<strong>保持健康、保持学习、讲故事</strong>。</p><h3 class="sub-h">5.1 保持健康：一切的基础</h3><p>听上去像正确的废话，却恰恰是程序员最容易轻视的一条。巴菲特演讲时打过一个很著名的比方：假如有人送你一辆车，而且这是你一辈子唯一的一辆车，你会怎么对待它？肯定按时保养、小心驾驶。你的身体和头脑，其实就是这辆车。</p><p>过去为了把自己磨成更争气的「器」，熬夜赶需求、拿作息换绩效、长期泡在焦虑内耗里，本质是在透支这辆唯一的车去维持工具竞争力。既然已经看清，单纯作为「器」，肉身根本卷不过不需要睡觉的算力，那就更没必要拿健康去硬拼。规律作息、坚持运动、管理好情绪和精力，让自己不被满屏的焦虑信息牵着走。这不是躺平，而是把这场长跑的基础打牢——周期越长、变局越大，谁能保持清醒和好状态留在牌桌上，谁才有资格谈下一步。</p><h3 class="sub-h">5.2 保持学习：持续的输入</h3><p>过去拼命学习、苦练技术，很多时候是为了把自己打磨成更符合「君子们」胃口的「器」。今天依然要保持学习，但<strong>学习的目的已经变了</strong>——不再是为了背八股文、往死里卷单一工具属性，而是为了持续输入、去扩展自己的认知边界。</p><p>面对 AI，既没必要因恐惧而排斥，也没必要把它神化成不可理解的黑盒。干技术的人原本最擅长拆解新事物——多动手用，弄清它现在擅长什么、边界在哪里、能把哪些原本需要一个团队才能干的事压缩成一个人就能落地。让新技术长成你自己的外延，而不是压在头顶的乌云。</p><h3 class="sub-h">5.3 讲故事：持续且高质量的输出</h3><p>赫拉利在《人类简史》里有个著名观点：智人之所以能从非洲草原走到食物链顶端，靠的不是单兵作战能力，而是<strong>讲故事的能力</strong>——靠共同相信的叙事建立信任、凝聚共识、完成大规模协作。</p><p>这里借用「讲故事」这个词，先别误会：不是劝程序员都去当博主、写小说，或在 PPT 里画大饼。它其实是一个更宽泛的隐喻，<strong>代表的是输出</strong>。做人不能只有学习（输入），还得有表达（输出）。输出的形式各种各样：开口把复杂问题给别人讲明白，是输出；写文章、拍视频分享思考，是输出；动手做一个小产品、写一个顺手的小工具给别人用，同样是输出。广义上讲，任何一种把想法、判断和创造呈现给世界、交付给别人的行为，都叫「讲故事」。</p><p>过去很多程序员吃亏，就吃亏在太习惯只管输入、只等别人派活，骨子里还带点「少数人」的清高，不太屑于也不太习惯主动「讲故事」——活干了一堆，始终藏在幕后，也就始终被锁死在「器」的位置上。而 AI 时代有意思的地方在于，它把从「有想法」到「做出来给人看、给别人用」的成本降得极低。此时放下技术自负、学会做好输出，反而成了真正拉开差距的地方。</p><p>做好输出，说到底就两句话：<strong>既要讲好「故事」，也要讲「好故事」</strong>。所谓讲好「故事」，说的是表达和交付的功夫——不能只顾自己觉得逻辑严密、技术优雅，还得考虑对面那个活生生的人：怎么让人看得懂、用得顺、愿意停下来听完，把想传递的价值真正交付出去。所谓讲「好故事」，说的是输出本身的内核与含金量——AI 时代最不缺的就是海量看似工整、其实空洞的垃圾内容和套壳产品；如果端出来的东西没有真实观察、没有解决真问题、没有自己的思考和诚意，包装再漂亮，大家很快也会审美疲劳。只要内核立得住、能带来真实价值或共鸣，才配叫「好故事」。</p><p>再回头看开头「学了这么多年突然没用了」的焦虑，其实也就释然了一大半。AI 时代程序员最该做的一件事，恰恰是脱掉「程序员」这个标签，从「人」的角度考虑问题。不必执着于把自己修剪成好用的「器」，也不必强求跃迁成高高在上的「君子」——<strong>不要成为「器」，也可以不成为「君子」，但要做个人</strong>。稳住健康这个底盘，保持对世界的持续输入，认真打磨属于自己的输出——讲好「故事」，也讲「好故事」。当你像康德说的那样，不再仅仅充当别人手里的「手段」，而是作为一个有血有肉的「目的」本身去活着，至于未来是借着这些输出一步步走近「不器」的自由，还是带着这样的状态安稳穿越周期、等到社会进化到下一个形态，好像也就真没那么值得焦虑了。</p></section>
+
+<section class="kwall" id="cards"><h2>知识卡</h2><div class="kd">14 张可单独抽出来复用的判断，点卡底可跳回原文出处。</div><div class="kgrid">
+<div class="kc cmp"><div class="kk">概念对比</div><div class="kt">君子与器的生态位</div><div class="kb">“君子”是掌握资本、平台、生产资料与分配权、不必靠单一技能讨生活的人，是“用器”的人；“器”是靠手艺换饭碗的普通人。</div></div>
+<div class="kc concl"><div class="kk">结论</div><div class="kt">器是契约不是委屈</div><div class="kb">把自己磨成足够锋利、稀缺、靠谱的“器”，曾是“不是君子”的普通人最确定、最体面、最公平的生存策略。</div></div>
+<div class="kc trap"><div class="kk">易错点</div><div class="kt">焦虑归因错了</div><div class="kb">焦虑不是技术迭代太快、学不动，而是 AI 成了比人类更好用的“器”——连被利用的价值都没了，比被剥削更可怕。</div></div>
+<div class="kc concl"><div class="kk">结论</div><div class="kt">旧契约与自信同时作废</div><div class="kb">AI 不需要睡觉、不闹脾气、响应极快且上限还在涨：外在的旧契约在作废，内在的智力自负也在瓦解。</div></div>
+<div class="kc trap"><div class="kk">易错点</div><div class="kt">变君子是换了面孔的鸡汤</div><div class="kb">AI 平了写代码、做内容的门槛，却没平资本、流量、分发权、市场信任与抗风险能力；竞争反向上游资源集中。</div></div>
+<div class="kc cmp"><div class="kk">概念对比</div><div class="kt">两条大路为何走不通</div><div class="kb">一条是自己掌握生产资料、把 AI 当“器”驱使（少数人的稀缺生态位）；一条是等社会走向“人人皆可不器”（几十年的漫长过渡）。</div></div>
+<div class="kc data"><div class="kk">数据</div><div class="kt">凯恩斯预言落空</div><div class="kb">凯恩斯 1930 年预言百年后每周只工作 15 小时；离“一百年”只剩几年，现实却越来越卷、越来越焦虑。</div></div>
+<div class="kc concl"><div class="kk">结论</div><div class="kt">贝索斯式反向提问</div><div class="kb">与其问“未来十年什么会发生变化”，不如问“什么不会发生变化”——把长期策略建立在不变的东西上。</div></div>
+<div class="kc concl"><div class="kk">结论</div><div class="kt">三条不变</div><div class="kb">脱去“程序员”标签后：肉身与精力底盘不变；需持续吸收新认知的规律不变；表达、交流与价值创造的本质不变。</div></div>
+<div class="kc trap"><div class="kk">易错点</div><div class="kt">健康是被轻视的正确废话</div><div class="kb">熬夜赶需求、拿作息换绩效，本质是透支这辈子唯一的一辆车去维持工具竞争力；肉身卷不过不需要睡觉的算力。</div></div>
+<div class="kc cmp"><div class="kk">概念对比</div><div class="kt">学习的目的变了</div><div class="kb">过去学习是为了打磨成符合“君子们”胃口的“器”；今天的学习是为了持续输入、扩展认知边界，不是背八股卷单一工具。</div></div>
+<div class="kc trap"><div class="kk">易错点</div><div class="kt">只管输入不输出</div><div class="kb">过去程序员吃亏在只等派活、骨子里带“少数人”清高不屑输出；AI 把“有想法”到“做出来给人用”的成本降到极低。</div></div>
+<div class="kc concl"><div class="kk">结论</div><div class="kt">输出两句话</div><div class="kb">既要讲好“故事”——让人看得懂、用得顺、愿意停下来听；也要讲“好故事”——内核有真实观察、解决真问题。</div></div>
+<div class="kc concl"><div class="kk">结论</div><div class="kt">做人不做器</div><div class="kb">不要成为“器”，也可以不成为“君子”，但要做个人：稳住健康底盘，保持持续输入，认真打磨属于自己的输出。</div></div>
+</div></section>
+
+<section class="bw" id="bw"><h2>带走三句话</h2><ol>
+<li>焦虑的根源是 AI 成了更好用的“器”：旧契约作废、智力自负瓦解；归因于“学不动”是跑偏。</li>
+<li>两条大路都走不通：变“君子”是稀缺生态位，等社会进化不可控；别把鸡汤当标准答案。</li>
+<li>脱去“程序员”标签：稳住健康底盘、持续输入、持续输出——不做“器”，也不做“君子”，做个人。</li>
+</ol></section>
+
+<div class="src-foot">
+  原文：《从人月神话到君子不器：AI浪潮下程序员如何自处》 微信公众平台 · 腾讯云开发者，2026-12-25。<br>
+  本页为中文精读版：正文按原文五章顺序完整保留；每节要点、知识卡与图注排版为本页增补。顶部关注引导与文末扫码领券等推广段落已剥离。<br>
+  原文链接：<a href="https://mp.weixin.qq.com/s/wcmFtFQy76eywwXPpj1GIw" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/wcmFtFQy76eywwXPpj1GIw</a><br>
+  抓取于 2026-12-30 · 由 article-digest 生成 · <a href="../../../index.html">← 返回总览页</a>
+</div>
+</main>
+</div>
+
+<button class="toTop" id="toTop" aria-label="回到顶部">↑</button>
+<script>
+(function(){
+  var root=document.documentElement;
+  var KEY='wx-renyue-notqi';
+  try{var s=localStorage.getItem(KEY); if(s) root.setAttribute('data-theme',s);}catch(e){}
+  var btn=document.getElementById('theme');
+  btn&&btn.addEventListener('click',function(){
+    var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',t);
+    try{localStorage.setItem(KEY,t);}catch(e){}
+  });
+  var prog=document.getElementById('prog'), tt=document.getElementById('toTop');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    prog.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    tt.classList.toggle('show',h.scrollTop>600);
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  tt&&tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  var links=[].slice.call(document.querySelectorAll('.rail a'));
+  var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      links.forEach(function(a){a.classList.remove('on');});
+      var idx=targets.indexOf(e.target);
+      if(idx>=0) links[idx].classList.add('on');
+    });
+  },{rootMargin:'-15% 0px -70% 0px',threshold:0});
+  targets.forEach(function(t){if(t) spy.observe(t);});
+})();
+</script>
+</body>
+</html>
